@@ -1,15 +1,28 @@
-# Gearclash: bot arena brawler for up to 8 players (Godot 4 prototype)
+<p align="center">
+  <img src="docs/images/banner.png" alt="Gearclash: Rivet, Zip and Volta in the arena" width="100%">
+</p>
 
-Up to 8 pilots (people and AI bots) in one arena for two minutes. Play **Free-for-all**, where the player with the most KOs wins, or **Tag teams**: Amber vs Cyan, with team KOs added together and no friendly fire.
-Everything here is original: the bots, the arena, the vector art (`assets/`), the synthesized sound effects and the code.
-Fonts are Russo One and Rubik (SIL Open Font License; the license files are in `assets/fonts`).
+<p align="center"><b>Eight bots. Two minutes. Mind the pits.</b></p>
 
-## Open it
-1. Unzip anywhere, for example `Z:\Godot\projects\gearclash`.
-2. Start Godot 4.4 or newer, click **Import**, and pick `project.godot`.
-3. Press **F5** to run. The first open takes a few seconds while the art imports.
+<p align="center">
+  <img alt="Godot: 4.4 or newer" src="https://img.shields.io/badge/Godot-4.4%2B-478cbf?style=for-the-badge&logo=godotengine&logoColor=white">
+  <img alt="Players: up to 8" src="https://img.shields.io/badge/Players-up%20to%208-ffb547?style=for-the-badge">
+  <img alt="Online: LAN and internet" src="https://img.shields.io/badge/Online-LAN%20and%20internet-4cc9f0?style=for-the-badge">
+</p>
 
-## Bots
+Gearclash is an arena brawler for up to 8 pilots, people and AI bots. Play **Free-for-all**, where the most KOs win, or **Tag teams**, Amber against Cyan, with team KOs added together and no friendly fire.
+
+<p align="center"><img src="docs/images/brawl.webp" alt="An eight-bot brawl in the Crossfire arena" width="800"></p>
+
+## Pick your bot
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/images/bot_rivet.png" width="180" alt="Rivet"><br><b>RIVET</b><br>Bruiser, 170 HP</td>
+    <td align="center" width="33%"><img src="docs/images/bot_zip.png" width="180" alt="Zip"><br><b>ZIP</b><br>Skirmisher, 100 HP</td>
+    <td align="center" width="33%"><img src="docs/images/bot_volta.png" width="180" alt="Volta"><br><b>VOLTA</b><br>Controller, 125 HP</td>
+  </tr>
+</table>
+
 | Bot | Role | Attack (left-click) | Special (right-click / Space) |
 |---|---|---|---|
 | **Rivet** | Bruiser, 170 HP | Haymaker: heavy close-range punch | Quake Slam: shockwave that knocks back and stuns (6 s cooldown) |
@@ -17,6 +30,23 @@ Fonts are Russo One and Rubik (SIL Open Font License; the license files are in `
 | **Volta** | Controller, 125 HP | Arc Orb: slow orb that bursts on impact | Tesla Field: zone that slows and shocks (8 s) |
 
 Rivet carries a 50-point energy shield and Volta a 35-point one. The shield soaks damage first and recharges after 3 s without being hit. Zip has none.
+
+## Two play styles
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/teams.jpg" alt="Real-time: tag teams on The Rift"><br><sub>Real-time: tag teams on The Rift</sub></td>
+    <td width="50%"><img src="docs/images/actions.jpg" alt="Actions: planning a jump"><br><sub>Actions: planning a jump</sub></td>
+  </tr>
+</table>
+
+The host chooses **REAL-TIME** or **ACTIONS** in the lobby. Both work in free-for-all and tag teams.
+- **Real-time:** the classic two-minute brawl.
+- **Actions (turn-based):** each round, every pilot secretly plans one move, then all moves play out together. The host sets the planning time (5 to 20 s) and the number of rounds (6 to 20).
+  - **Jump:** leap to a spot within your bot's range (Zip 320, Volta 240, Rivet 200). You can't be hit in the air, but landing in a pit is a fall.
+  - **Attack:** fire your weapon at a spot once the jumps have landed.
+  - **Skill:** use your special. It then needs one round to recharge.
+  - **Guard:** take 60% less damage and almost no knockback this round.
+  - Pick a move on the bar at the bottom (or keys 1 to 4), tap or click the arena to place it (a preview shows the jump arc, line of fire or skill area), then **LOCK IN** (or Enter). The round starts early once everyone has locked in; when the timer runs out, unlocked plans still count. Bots plan their own moves. Hits are 60% stronger than in real-time, and the most KOs win, with damage dealt breaking ties. KO'd bots come back next round.
 
 ## Arenas
 The host picks the arena in the lobby with ◀ ▶ (a mini map shows the layout). Holes are pits: a bot that drives or is knocked in falls, and the last bot to hit it gets the KO. Zip's dash crosses pits safely.
@@ -36,20 +66,15 @@ Hex tokens appear on marked pads every 7 s (at most 3 at a time). Drive over one
 - **Power Core** (red): 50% more damage for 10 s.
 - **Aegis Plate** (cyan): take half damage for 10 s and refill your shield.
 
-## Two play styles
-The host chooses **REAL-TIME** or **ACTIONS** in the lobby. Both work in free-for-all and tag teams.
-- **Real-time:** the classic two-minute brawl.
-- **Actions (turn-based):** each round, every pilot secretly plans one move, then all moves play out together. The host sets the planning time (5 to 20 s) and the number of rounds (6 to 20).
-  - **Jump:** leap to a spot within your bot's range (Zip 320, Volta 240, Rivet 200). You can't be hit in the air, but landing in a pit is a fall.
-  - **Attack:** fire your weapon at a spot once the jumps have landed.
-  - **Skill:** use your special. It then needs one round to recharge.
-  - **Guard:** take 60% less damage and almost no knockback this round.
-  - Pick a move on the bar at the bottom (or keys 1 to 4), tap or click the arena to place it (a preview shows the jump arc, line of fire or skill area), then **LOCK IN** (or Enter). The round starts early once everyone has locked in; when the timer runs out, unlocked plans still count. Bots plan their own moves. Hits are 60% stronger than in real-time, and the most KOs win, with damage dealt breaking ties. KO'd bots come back next round.
-
 ## Controls
 - **Keyboard and mouse:** WASD or arrow keys to move, mouse to aim, left-click to attack (hold to keep firing), right-click, Space or Shift for the special.
 - **Touch (MOBA style):** the stick bottom-left moves. Hold the big ATTACK button to keep firing at the nearest enemy in range, or drag it to aim by hand. Tap the SKILL button to cast at the nearest enemy, or drag it to aim (an indicator shows in the arena), release to cast, and slide onto the X to cancel. Touch controls appear automatically on phones, or as soon as a touch is detected.
 - **Resign:** the RESIGN button under the timer, Esc, or the Android back button asks to confirm. In a 1v1, or when your team has nobody left, the other side wins at once. In a bigger match your bot leaves the arena and you watch the rest.
+
+## Get started
+1. Clone or download this repository.
+2. Start Godot 4.4 or newer, click **Import**, and pick `project.godot`.
+3. Press **F5** to run. The first open takes a few seconds while the art imports.
 
 ## Play online
 - **Host:** click **HOST MATCH**. You get a room code (your LAN IP packed into 7 characters, like `C1KM-0A1`) and the plain IP.
@@ -66,7 +91,11 @@ The host chooses **REAL-TIME** or **ACTIONS** in the lobby. Both work in free-fo
 
 The host's game is the authoritative server: it runs the simulation, hits, damage, score and timer. Clients send only their inputs, predict their own movement for responsiveness, and are corrected by 30 Hz snapshots.
 
-## Test with two instances on one PC
+# For developers
+
+<details>
+<summary><b>Test with two instances on one PC</b></summary>
+
 **From the editor (easiest):** open *Debug > Customize Run Instances...*, tick **Enable Multiple Instances**, set the count to **2**, and give them these launch arguments:
 - Instance 1: `-- --host --autostart --name=Host`
 - Instance 2: `-- --join=127.0.0.1 --name=Guest --bot=zip`
@@ -82,6 +111,8 @@ Z:\Godot\Godot_v4.x.exe --path C:\path\to\gearclash -- --join=127.0.0.1 --bot=vo
 ```
 Other testing flags: `--practice` (add `--bots=7` for a full offline match), `--mode=ffa|teams`, `--bots=N` (host), `--autostart=N` (start when N players are in), `--bot=rivet|zip|volta`, `--name=X`, `--matchtime=30` (host), `--autopilot` (the AI drives your bot), `--touch` (shows the touch controls on desktop), `--resign=N` (resign after N seconds), `--resignmenu=N` (open the resign dialog after N seconds), `--level=0..5` (arena), `--style=actions`, `--plantime=S` and `--rounds=N` (Actions mode), `--touchtest` and `--plantest` (scripted touch and planning input).
 
+</details>
+
 ## Where things are
 - `scripts/net.gd`: lobby, ENet host/join, room codes, launch flags
 - `scripts/game.gd`: server simulation, abilities, snapshots, effects RPCs
@@ -92,3 +123,8 @@ Other testing flags: `--practice` (add `--bots=7` for a full offline match), `--
 - `assets/`: SVG art, fonts and WAV sound effects
 
 To export for Android, iOS, Web or Windows, see the export templates in Godot (*Editor > Manage Export Templates*). The project uses the Compatibility renderer, so it runs on mobile and web.
+
+`Godot --path . res://tools/banner.tscn` renders the banner and the bot pictures on this page.
+
+## Credits
+Everything here is original: the bots, the arena, the vector art, the synthesized sound effects and the code. Fonts are Russo One and Rubik (SIL Open Font License; the license files are in `assets/fonts`).
